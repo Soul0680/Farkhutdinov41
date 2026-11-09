@@ -30,8 +30,24 @@ namespace Farkhutdinov41
         public byte ProductDiscountAmount { get; set; }
         public int ProductQuantityInStock { get; set; }
         public string ProductDescription { get; set; }
+        
         public string ProductPhoto { get; set; }
-    
+        public string ProductPhotoFull
+        {
+            get
+            {
+                if (this.ProductPhoto != null)
+                {
+                    return "Photo/" + ProductPhoto;
+                }
+                else
+                {
+                    return null;
+                }
+            }
+        }
+
+
         public virtual ICollection<OrderProduct> OrderProduct { get; set; }
     }
 }

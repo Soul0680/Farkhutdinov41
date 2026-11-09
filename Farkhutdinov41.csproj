@@ -175,7 +175,18 @@
       <DependentUpon>Farkhutdinov1.edmx</DependentUpon>
       <LastGenOutput>Farkhutdinov1.cs</LastGenOutput>
     </Content>
+    <Resource Include="Photo\B320R5.jpg" />
+    <Resource Include="Photo\D329H3.jpg" />
+    <Resource Include="Photo\D572U8.jpg" />
+    <Resource Include="Photo\F572H7.jpg" />
+    <Resource Include="Photo\F635R4.jpg" />
+    <Resource Include="Photo\G432E4.jpg" />
+    <Resource Include="Photo\G783F5.jpg" />
+    <Resource Include="Photo\H782T5.jpg" />
+    <Resource Include="Photo\J384T6.jpg" />
+    <Resource Include="Photo\А112Т4.jpg" />
     <Resource Include="res\picture.png" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

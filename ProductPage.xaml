@@ -9,8 +9,34 @@
       Title="ProductPage">
 
     <Grid>
-        <Button Content="Go" Height="30" Width="175" Background="#FFCC6600" Click="Button_Click"></Button>
-        <ListView Name="ProductListView" HorizontalContentAlignment="Stretch">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*"></RowDefinition>
+            <RowDefinition Height="auto"></RowDefinition>
+            <RowDefinition Height="12*"></RowDefinition>
+        </Grid.RowDefinitions>
+        <WrapPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Left">
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Left" Margin="10">
+                <TextBlock Name="CountTextBlock" Text="кол-во 0 из 0" VerticalAlignment="Center" FontSize="20"></TextBlock>
+            </StackPanel>
+            <StackPanel Orientation="Vertical" Margin="10">
+                <TextBlock Text="поиск по наименованию" FontSize="20" VerticalAlignment="Center"></TextBlock>
+                <TextBox Name="TBoxSearch" FontSize="20" TextChanged="TBoxSearch_TextChanged" Width="200"></TextBox>
+            </StackPanel>
+            <StackPanel Orientation="Vertical" Margin="10" VerticalAlignment="Center">
+                <RadioButton Name="RButtonUp" Content="по возрастанию стоимости" FontSize="20" GroupName="Sort" Checked="RButtonUp_Checked"></RadioButton>
+                <RadioButton Name="RButtonDown" Content="по убыванию стоимости" FontSize="20" GroupName="Sort" Checked="RButtonDown_Checked"></RadioButton>
+            </StackPanel>
+            <StackPanel Orientation="Vertical" Margin="10">
+                <TextBlock Text="фильтрация по скидке" FontSize="20"></TextBlock>
+                <ComboBox Name="DiscountComboBox" SelectionChanged="DiscountComboBox_SelectionChanged" Width="200" FontSize="20">
+                    <ComboBoxItem>Все диапазоны</ComboBoxItem>
+                    <ComboBoxItem>0 - 9,99 %</ComboBoxItem>
+                    <ComboBoxItem>10 - 14,99 %</ComboBoxItem>
+                    <ComboBoxItem>15 % и более</ComboBoxItem>
+                </ComboBox>
+            </StackPanel>
+        </WrapPanel>
+        <ListView Name="ProductListView" Grid.Row="2" HorizontalContentAlignment="Stretch">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <Grid Height="130">
@@ -19,9 +45,9 @@
                             <ColumnDefinition Width="*"></ColumnDefinition>
                             <ColumnDefinition Width="200"></ColumnDefinition>
                         </Grid.ColumnDefinitions>
-                        <Image Width="200" Grid.Column="0" Grid.RowSpan="4" Stretch="UniformToFill" HorizontalAlignment="Center">
+                        <Image Width="200" Grid.Column="0" Grid.RowSpan="4" Stretch="Uniform" HorizontalAlignment="Center">
                             <Image.Source>
-                                <Binding Path="MainImagePath">
+                                <Binding Path="ProductPhoto">
                                     <Binding.TargetNullValue>
                                         <ImageSource>
                                             res/picture.png

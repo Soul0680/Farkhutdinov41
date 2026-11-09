@@ -25,11 +25,64 @@ namespace Farkhutdinov41
             InitializeComponent();
             var currentProduct = Farkhutdinov41Entities.GetContext().Product.ToList();
             ProductListView.ItemsSource = currentProduct;
+            DiscountComboBox.SelectedIndex = 0;
+            UpdateProducts();
+        }
+        private void UpdateProducts()
+        {
+            var allProducts = Farkhutdinov41Entities.GetContext().Product.ToList();
+            var currentProduct = allProducts;
+            if(TBoxSearch.Text != "")
+            {
+                currentProduct=currentProduct.Where(p=>p.ProductName.ToLower().Contains(TBoxSearch.Text.ToLower())).ToList();
+            }
+            if (DiscountComboBox.SelectedIndex==1)
+            {
+                currentProduct=currentProduct.Where(p=>p.ProductDiscountAmount>=0 && p.ProductDiscountAmount<10).ToList();
+            }
+            if (DiscountComboBox.SelectedIndex == 2)
+            {
+                currentProduct = currentProduct.Where(p => p.ProductDiscountAmount >= 10 && p.ProductDiscountAmount < 15).ToList();
+            }
+            if (DiscountComboBox.SelectedIndex == 3)
+            {
+                currentProduct = currentProduct.Where(p => p.ProductDiscountAmount >= 15).ToList();
+            }
+            if (RButtonUp.IsChecked == true)
+            {
+                currentProduct=currentProduct.OrderBy(p => p.ProductCost).ToList();
+            }
+            if (RButtonDown.IsChecked == true)
+            {
+                currentProduct = currentProduct.OrderByDescending(p => p.ProductCost).ToList();
+            }
+            ProductListView.ItemsSource = currentProduct;
+            CountTextBlock.Text="кол-во " + currentProduct.Count.ToString()+" из "+ allProducts.Count.ToString();
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
             Manager.MainFrame.Navigate(new AddPage());
+        }
+
+        private void TBoxSearch_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            UpdateProducts();
+        }
+
+        private void RButtonUp_Checked(object sender, RoutedEventArgs e)
+        {
+            UpdateProducts();
+        }
+
+        private void RButtonDown_Checked(object sender, RoutedEventArgs e)
+        {
+            UpdateProducts();
+        }
+
+        private void DiscountComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            UpdateProducts();
         }
     }
 }
