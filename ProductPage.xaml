@@ -15,7 +15,7 @@
                 <DataTemplate>
                     <Grid Height="130">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="200" ></ColumnDefinition> 
+                            <ColumnDefinition Width="200" ></ColumnDefinition>  
                             <ColumnDefinition Width="*"></ColumnDefinition>
                             <ColumnDefinition Width="200"></ColumnDefinition>
                         </Grid.ColumnDefinitions>
