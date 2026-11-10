@@ -27,10 +27,11 @@ namespace Farkhutdinov41
 
         private void GuestLoginBtn_Click(object sender, RoutedEventArgs e)
         {
-
+            Manager.MainFrame.Navigate(new ProductPage(null));
         }
 
-        private async Task LoginBtn_Click(object sender, RoutedEventArgs e)
+        
+        private async Task<async> LoginBtn_Click(object sender, RoutedEventArgs e)
         {
             string login = loginTB.Text;
             string password = passTB.Text;

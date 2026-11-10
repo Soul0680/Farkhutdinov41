@@ -23,17 +23,27 @@ namespace Farkhutdinov41
         public ProductPage(User user)
         {
             InitializeComponent();
-            FIOTB.Text = user.UserSurname + " " + user.UserName + " " + user.UserPatronymic;
-            switch (user.UserRole)
+            if (user != null)
             {
-                case 1:
-                    RoleTB.Text = "Клиент";break;
-                case 2:
-                    RoleTB.Text = "Менеджер";break;
-                case 3:
-                    RoleTB.Text = "Администратор";break;
+
+                FIOTB.Text = user.UserSurname + " " + user.UserName + " " + user.UserPatronymic;
+                switch (user.UserRole)
+                {
+                    case 1:
+                        RoleTB.Text = "Клиент"; break;
+                    case 2:
+                        RoleTB.Text = "Менеджер"; break;
+                    case 3:
+                        RoleTB.Text = "Администратор"; break;
+                }
             }
-            var currentProduct = Farkhutdinov41Entities.GetContext().Product.ToList();
+            else
+            {
+                FIOTB.Text = "Гость";
+                RoleTB.Text = "Гость";
+            }
+
+                var currentProduct = Farkhutdinov41Entities.GetContext().Product.ToList();
             ProductListView.ItemsSource = currentProduct;
             DiscountComboBox.SelectedIndex = 0;
             UpdateProducts();
