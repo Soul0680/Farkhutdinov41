@@ -20,6 +20,7 @@ namespace Farkhutdinov41
     /// </summary>
     public partial class AuthPage : Page
     {
+        int failCount = 0;
         public AuthPage()
         {
             InitializeComponent();
@@ -31,7 +32,7 @@ namespace Farkhutdinov41
         }
 
         
-        private async Task<async> LoginBtn_Click(object sender, RoutedEventArgs e)
+        private async void LoginBtn_Click(object sender, RoutedEventArgs e)
         {
             string login = loginTB.Text;
             string password = passTB.Text;
@@ -40,9 +41,18 @@ namespace Farkhutdinov41
                 MessageBox.Show("Есть пустые поля");
                 return;
             }
-
             User user = Farkhutdinov41Entities.GetContext().User.ToList().Find(p => p.UserLogin == login && p.UserPassword == password);
-            if (user != null)
+            bool isCaptchaOk = true;
+            if (CaptchaPanel.Visibility == Visibility.Visible)
+            {
+                string correctCaptcha = captchaOneWord.Text + captchaTwoWord.Text + captchaThreeWord.Text + captchaFourWord.Text;
+
+                if (CaptchaInput.Text.ToUpper() != correctCaptcha.ToUpper())
+                {
+                    isCaptchaOk = false;
+                }
+            }
+            if (user != null && isCaptchaOk == true)
             {
                 Manager.MainFrame.Navigate(new ProductPage(user));
                 loginTB.Text = "";
@@ -50,12 +60,32 @@ namespace Farkhutdinov41
             }
             else
             {
-                MessageBox.Show("Введеные неверные данные");
-                LoginBtn.IsEnabled = false;
-                await Task.Delay(10000);
-                LoginBtn.IsEnabled = true;
-
+                MessageBox.Show("Введены неверные данные или капча");
+                failCount++;
+                if (failCount == 1)
+                { 
+                    CaptchaPanel.Visibility = Visibility.Visible;
+                    CaptchaInput.Visibility = Visibility.Visible;
+                    GenerateCaptcha();
+                }
+                else
+                {
+                    LoginBtn.IsEnabled = false;
+                    await Task.Delay(10000);
+                    LoginBtn.IsEnabled = true;
+                    GenerateCaptcha();
+                }
             }
+        }
+        private void GenerateCaptcha()
+        {
+            string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+            Random rnd = new Random();
+            captchaOneWord.Text = chars[rnd.Next(chars.Length)].ToString();
+            captchaTwoWord.Text = chars[rnd.Next(chars.Length)].ToString();
+            captchaThreeWord.Text = chars[rnd.Next(chars.Length)].ToString();
+            captchaFourWord.Text = chars[rnd.Next(chars.Length)].ToString();
+            CaptchaInput.Text = "";
         }
     }
 }

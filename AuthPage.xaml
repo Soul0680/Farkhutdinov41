@@ -18,11 +18,19 @@
             <RowDefinition Height="*"></RowDefinition>
             <RowDefinition Height="*"></RowDefinition>
         </Grid.RowDefinitions>
-        <TextBlock Text="Логин" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Bottom" FontSize="20" Margin="15"></TextBlock>
-        <TextBlock Text="Пароль" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Top" FontSize="20" Margin="15"></TextBlock>
-        <TextBox Name="loginTB" Text="Введите логин" Grid.Column="1" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="15" Width="170"></TextBox>
-        <TextBox Name="passTB" Text="Введите пароль" Grid.Column="1" Grid.Row="1" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="15" Width="170"></TextBox>
+        <TextBlock Text="Логин" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Bottom" FontSize="20" Margin="0,0,50,15"></TextBlock>
+        <TextBlock Text="Пароль" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Top" FontSize="20" Margin="0,15,50,0"></TextBlock>
+        <TextBox Name="loginTB" Grid.Column="1" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="15" Width="200"></TextBox>
+        <TextBox Name="passTB" Grid.Column="1" Grid.Row="1" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="15" Width="200"></TextBox>
         <Button Name="GuestLoginBtn" Content="Войти как гость" Grid.Row="2" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="15" Click="GuestLoginBtn_Click"></Button>
         <Button Name="LoginBtn" Content="Войти" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="15" Click="LoginBtn_Click"></Button>
+
+        <StackPanel Name="CaptchaPanel" Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="10">
+            <TextBox Name="captchaOneWord" FontSize="22" Margin="30,0,0,0" IsReadOnly="True" BorderThickness="0" Background="Transparent"/>
+            <TextBox Name="captchaTwoWord" FontSize="22" TextDecorations="Strikethrough" Margin="0,5,0,0" IsReadOnly="True" BorderThickness="0" Background="Transparent"/>
+            <TextBox Name="captchaThreeWord" FontSize="22" TextDecorations="Strikethrough" IsReadOnly="True" BorderThickness="0" Background="Transparent"/>
+            <TextBox Name="captchaFourWord" FontSize="22" TextDecorations="Strikethrough" Margin="0,10,0,0" IsReadOnly="True" BorderThickness="0" Background="Transparent"/>
+        </StackPanel>
+        <TextBox Name="CaptchaInput" Grid.Row="1" Grid.Column="1" Width="175" FontSize="20" Visibility="Collapsed" Margin="10" HorizontalAlignment="Left" VerticalAlignment="Bottom"/>
     </Grid>
 </Page>
