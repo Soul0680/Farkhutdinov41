@@ -6,27 +6,38 @@
       xmlns:local="clr-namespace:Farkhutdinov41"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="ProductPage">
+      Title="ProductPage" FontFamily="Comic Sans MS">
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="1*"></RowDefinition>
+            <RowDefinition Height="75"></RowDefinition>
             <RowDefinition Height="auto"></RowDefinition>
-            <RowDefinition Height="12*"></RowDefinition>
+            <RowDefinition Height="70"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
         </Grid.RowDefinitions>
-        <WrapPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Left">
-            <StackPanel Orientation="Vertical" HorizontalAlignment="Left" Margin="10">
+        <WrapPanel Grid.Row="1" Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Bottom">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="2">
+                <TextBlock Text="Вы авторизованы как " FontSize="20" HorizontalAlignment="Left" Margin="5"></TextBlock>
+                <TextBlock Name="FIOTB" FontSize="20" Margin="5"></TextBlock>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="2">
+                <TextBlock Text="Роль: " FontSize="20" HorizontalAlignment="Left" Margin="5"></TextBlock>
+                <TextBlock Name="RoleTB" FontSize="20" Margin="5"></TextBlock>
+            </StackPanel>
+        </WrapPanel>
+        <WrapPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Left">
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Left" Margin="5">
                 <TextBlock Name="CountTextBlock" Text="кол-во 0 из 0" VerticalAlignment="Center" FontSize="20"></TextBlock>
             </StackPanel>
-            <StackPanel Orientation="Vertical" Margin="10">
+            <StackPanel Orientation="Vertical" Margin="5">
                 <TextBlock Text="поиск по наименованию" FontSize="20" VerticalAlignment="Center"></TextBlock>
                 <TextBox Name="TBoxSearch" FontSize="20" TextChanged="TBoxSearch_TextChanged" Width="200"></TextBox>
             </StackPanel>
-            <StackPanel Orientation="Vertical" Margin="10" VerticalAlignment="Center">
+            <StackPanel Orientation="Vertical" Margin="5" VerticalAlignment="Center">
                 <RadioButton Name="RButtonUp" Content="по возрастанию стоимости" FontSize="20" GroupName="Sort" Checked="RButtonUp_Checked"></RadioButton>
                 <RadioButton Name="RButtonDown" Content="по убыванию стоимости" FontSize="20" GroupName="Sort" Checked="RButtonDown_Checked"></RadioButton>
             </StackPanel>
-            <StackPanel Orientation="Vertical" Margin="10">
+            <StackPanel Orientation="Vertical" Margin="5">
                 <TextBlock Text="фильтрация по скидке" FontSize="20"></TextBlock>
                 <ComboBox Name="DiscountComboBox" SelectionChanged="DiscountComboBox_SelectionChanged" Width="200" FontSize="20">
                     <ComboBoxItem>Все диапазоны</ComboBoxItem>
@@ -36,7 +47,7 @@
                 </ComboBox>
             </StackPanel>
         </WrapPanel>
-        <ListView Name="ProductListView" Grid.Row="2" HorizontalContentAlignment="Stretch">
+        <ListView Name="ProductListView" Grid.Row="3" HorizontalContentAlignment="Stretch">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <Grid Height="130">
@@ -47,17 +58,17 @@
                         </Grid.ColumnDefinitions>
                         <Image Width="200" Grid.Column="0" Grid.RowSpan="4" Stretch="Uniform" HorizontalAlignment="Center">
                             <Image.Source>
-                                <Binding Path="ProductPhoto">
+                                <Binding Path="ProductPhotoFull">
                                     <Binding.TargetNullValue>
                                         <ImageSource>
-                                            res/picture.png
+                                            /Photo/picture.png
                                         </ImageSource>
                                     </Binding.TargetNullValue>
                                 </Binding>
                             </Image.Source>
                         </Image>
                         <StackPanel Grid.Column="1" VerticalAlignment="Stretch" Orientation="Vertical">
-                            <TextBlock Text="{Binding ProductName}" HorizontalAlignment="Left" FontSize="25"></TextBlock>
+                            <TextBlock Text="{Binding ProductName}" HorizontalAlignment="Left" FontSize="20"></TextBlock>
                             <TextBlock Text="{Binding ProductDescription}" HorizontalAlignment="Left" FontSize="20"></TextBlock>
                             <TextBlock Text="{Binding ProductManufacturer}" HorizontalAlignment="Left" FontSize="20"></TextBlock>
                             <TextBlock Text="{Binding ProductCost, StringFormat={}{0:0} рублей}" HorizontalAlignment="Left" FontSize="20"></TextBlock>

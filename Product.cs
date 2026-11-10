@@ -32,8 +32,7 @@ namespace Farkhutdinov41
         public string ProductDescription { get; set; }
         
         public string ProductPhoto { get; set; }
-        public string ProductPhotoFull
-        {
+        public string ProductPhotoFull{
             get
             {
                 if (this.ProductPhoto != null)
