@@ -25,7 +25,6 @@ namespace Farkhutdinov41
             InitializeComponent();
             if (user != null)
             {
-
                 FIOTB.Text = user.UserSurname + " " + user.UserName + " " + user.UserPatronymic;
                 switch (user.UserRole)
                 {

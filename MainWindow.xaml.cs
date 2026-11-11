@@ -23,6 +23,7 @@ namespace Farkhutdinov41
         public MainWindow()
         {
             InitializeComponent();
+            MainFrame.Navigated += MainFrame_Navigated;
             MainFrame.Navigate(new AuthPage());
             Manager.MainFrame = MainFrame;
 
@@ -30,10 +31,23 @@ namespace Farkhutdinov41
 
         private void BtnBack_Click(object sender, RoutedEventArgs e)
         {
-            Manager.MainFrame.GoBack();
+            Manager.MainFrame.Navigate(new AuthPage());
+            BtnBack.Visibility = Visibility.Collapsed;
         }
 
-        private void MainFrame_ContentRendered(object sender, EventArgs e)
+        private void MainFrame_Navigated(object sender, NavigationEventArgs e)
+        {
+            if(e.Content is AuthPage)
+            {
+                BtnBack.Visibility = Visibility.Hidden;
+            }
+            else
+            {
+                BtnBack.Visibility = Visibility.Visible;
+            }
+        }
+
+        /*private void MainFrame_ContentRendered(object sender, EventArgs e)
         {
             if(MainFrame.CanGoBack)
             {
@@ -44,5 +58,6 @@ namespace Farkhutdinov41
                 BtnBack.Visibility = Visibility.Hidden;
             }
         }
+        */
     }
 }

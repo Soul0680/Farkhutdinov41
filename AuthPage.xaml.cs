@@ -29,6 +29,7 @@ namespace Farkhutdinov41
         private void GuestLoginBtn_Click(object sender, RoutedEventArgs e)
         {
             Manager.MainFrame.Navigate(new ProductPage(null));
+            ((MainWindow)Application.Current.MainWindow).BtnBack.Visibility = Visibility.Visible;
         }
 
         
@@ -55,12 +56,17 @@ namespace Farkhutdinov41
             if (user != null && isCaptchaOk == true)
             {
                 Manager.MainFrame.Navigate(new ProductPage(user));
+                ((MainWindow)Application.Current.MainWindow).BtnBack.Visibility = Visibility.Visible;
                 loginTB.Text = "";
                 passTB.Text = "";
+                CaptchaInput.Text = "";
             }
             else
             {
                 MessageBox.Show("Введены неверные данные или капча");
+                loginTB.Text = "";
+                passTB.Text = "";
+                CaptchaInput.Text = "";
                 failCount++;
                 if (failCount == 1)
                 { 
