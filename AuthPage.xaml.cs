@@ -59,7 +59,7 @@ namespace Farkhutdinov41
                 ((MainWindow)Application.Current.MainWindow).BtnBack.Visibility = Visibility.Visible;
                 loginTB.Text = "";
                 passTB.Text = "";
-                CaptchaInput.Text = "";
+                CaptchaInput.Text = ""; 
             }
             else
             {
