@@ -156,7 +156,7 @@ namespace Farkhutdinov41
             }
             SetDeliveryDate();
             UpdateTotals();
-            ShoeListView.Items.Refresh();
+            ShoeListView.Items.Refresh(); 
         }
     }
 }
