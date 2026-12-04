@@ -46,6 +46,8 @@ namespace Farkhutdinov41
             }
         }
 
+        [System.ComponentModel.DataAnnotations.Schema.NotMapped]
+        public int Count { get; set; }
 
         public virtual ICollection<OrderProduct> OrderProduct { get; set; }
     }

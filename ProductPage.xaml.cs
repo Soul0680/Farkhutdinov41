@@ -18,14 +18,19 @@ namespace Farkhutdinov41
     /// <summary>
     /// Логика взаимодействия для ProductPage.xaml
     /// </summary>
+    
     public partial class ProductPage : Page
     {
+        public List<OrderProduct> selectedOrderProducts=new List<OrderProduct>();   
+        public List<Product> selectedProducts = new List<Product>();
+        private int? UserId = null;
         public ProductPage(User user)
         {
             InitializeComponent();
             if (user != null)
             {
                 FIOTB.Text = user.UserSurname + " " + user.UserName + " " + user.UserPatronymic;
+                UserId=user.UserID;
                 switch (user.UserRole)
                 {
                     case 1:
@@ -78,6 +83,7 @@ namespace Farkhutdinov41
             ProductListView.ItemsSource = currentProduct;
             CountTextBlock.Text="кол-во " + currentProduct.Count.ToString()+" из "+ allProducts.Count.ToString();
         }
+        
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
@@ -102,6 +108,54 @@ namespace Farkhutdinov41
         private void DiscountComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             UpdateProducts();
+        }
+
+        private void ProductListView_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+
+        }
+
+        private void MenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            if(ProductListView.SelectedIndex>=0)
+            {
+                var prod = ProductListView.SelectedItem as Product;
+                selectedProducts.Add(prod);
+                int maxId = 0;
+                var allOrders = Farkhutdinov41Entities.GetContext().Order.ToList();
+                if (allOrders.Count > 0)
+                {
+                    maxId = allOrders.Max(o => o.OrderID);
+                }
+                int newOrderID = maxId + 1;
+                var newOrderProd = new OrderProduct();
+                newOrderProd.OrderID = newOrderID;
+                newOrderProd.ProductArticleNumber = prod.ProductArticleNumber;
+                newOrderProd.Count = 1;
+                var selOp=selectedOrderProducts.Where(p=>p.ProductArticleNumber==prod.ProductArticleNumber).ToList();
+                if (selOp.Count() == 0)
+                {
+                    selectedOrderProducts.Add(newOrderProd);
+                }
+                else
+                {
+                    foreach (OrderProduct p in selectedOrderProducts)
+                    {
+                        if(p.ProductArticleNumber==prod.ProductArticleNumber)
+                            p.Count++;
+                    }
+                }
+                OrderBtn.Visibility = Visibility.Visible;
+                ProductListView.SelectedIndex = -1;
+            }
+        }
+
+        private void OrderBtn_Click(object sender, RoutedEventArgs e)
+        {
+            selectedProducts=selectedProducts.Distinct().ToList();
+            string clientFIO = FIOTB.Text;
+            OrderWindow orderWindow = new OrderWindow(selectedOrderProducts, selectedProducts, clientFIO,UserId);
+            orderWindow.ShowDialog();
         }
     }
 }
