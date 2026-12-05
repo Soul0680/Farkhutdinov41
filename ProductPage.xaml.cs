@@ -155,7 +155,12 @@ namespace Farkhutdinov41
             selectedProducts=selectedProducts.Distinct().ToList();
             string clientFIO = FIOTB.Text;
             OrderWindow orderWindow = new OrderWindow(selectedOrderProducts, selectedProducts, clientFIO,UserId);
-            orderWindow.ShowDialog();
+            if(orderWindow.ShowDialog()==true)
+            {
+                selectedProducts.Clear();
+                selectedOrderProducts.Clear();
+                OrderBtn.Visibility = Visibility.Collapsed;
+            }
         }
     }
 }

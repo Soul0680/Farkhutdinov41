@@ -115,6 +115,7 @@ namespace Farkhutdinov41
                 }
                 Farkhutdinov41Entities.GetContext().SaveChanges();
                 MessageBox.Show("Заказ сохранен!");
+                this.DialogResult = true;
                 this.Close();
             }
             catch(Exception ex)
